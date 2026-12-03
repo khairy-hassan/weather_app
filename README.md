@@ -1,17 +1,24 @@
-# weather_app
+# Live Weather App – Section 8
 
-A new Flutter project.
+Flutter weather app using **Riverpod** + **Dio** and the free [Open-Meteo](https://open-meteo.com/) API.
 
-## Getting Started
+## Features
+- Real weather (temperature + wind speed) from Open-Meteo
+- Choose a city (Cairo, Amman, Riyadh, Dubai, London) – weather reloads automatically because `weatherProvider` watches `selectedCityProvider`
+- Loading / data / error states with `AsyncValue.when`
+- Bonus: Refresh button (`ref.invalidate`), friendly offline error with "Try again", temperature icon (hot / mild / cold)
+- No `setState` or `FutureBuilder` – everything is Riverpod
 
-This project is a starting point for a Flutter application.
+## Structure
+```
+lib/
+  models/     weather.dart, city.dart
+  repo/       weather_repo.dart
+  providers/  dio_provider.dart, city_provider.dart, weather_providers.dart
+  screens/    weather_screen.dart
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshots
+| Loading | Data |
+|---|---|
+| ![Loading](screenshots/loading_state.jpg) | ![Data](screenshots/data_state.jpg) |
